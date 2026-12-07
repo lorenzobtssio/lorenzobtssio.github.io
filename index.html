@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorenzo Pace — Portfolio BTS SIO SLAM</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/portfolio/thumbnails/portail12.png">
+    
+    <!-- Polices officielles Portavia : Antonio & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            /* Palette Portavia Light Clean (fond clair élégant comme sur la vidéo) */
+            --bg-color: #f7f7f8;
+            --bg-card: #ffffff;
+            --bg-card-sub: #f0f0f2;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --accent-purple: #5e67e6;
+            --accent-lime: #0bde66;
+            --border-line: rgba(24, 24, 27, 0.08);
+            --border-line-bold: rgba(24, 24, 27, 0.14);
+            --pill-bg: rgba(255, 255, 255, 0.88);
+            --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* LIGNES DE TRANSITION CINÉMATIQUES BLANCHES / ÉPURÉES */
+        .section-separator {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--border-line-bold) 20%, var(--border-line-bold) 80%, transparent 100%);
+            position: relative;
+        }
+
+        .section-separator::after {
+            content: '///';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-color);
+            padding: 0 16px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        /* NAVIGATION FLOTTANTE TOUJOURS COMPLÈTE (FIXE, SANS RÉDUCTION) */
+        .pill-nav-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: max-content;
+            max-width: 95vw;
+        }
+
+        .pill-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            background: var(--pill-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-line-bold);
+            border-radius: 9999px;
+            padding: 8px 12px 8px 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--accent-purple);
+            border: 1px solid var(--border-line-bold);
+        }
+
+        .nav-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple);
+        }
+
+        .btn-nav-action {
+            background: #18181b;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 8px 20px;
+            border-radius: 9999px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-nav-action:hover {
+            background: var(--accent-purple);
+            transform: scale(1.03);
+        }
+
+        /* HERO SECTION AVEC FLIP 3D */
+        .hero-sticky-wrap {
+            height: 170vh;
+            position: relative;
+        }
+
+        .hero-sticky-viewport {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        /* TEXTES GÉANTS ASYMÉTRIQUES */
+        .hero-text-left, .hero-text-right {
+            position: absolute;
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(3.8rem, 10vw, 8.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            color: var(--text-main);
+            z-index: 1;
+            user-select: none;
+        }
+
+        .hero-text-left {
+            left: 6%;
+            top: 36%;
+        }
+
+        .hero-text-right {
+            right: 6%;
+            top: 36%;
+            text-align: right;
+        }
+
+        .hero-subtag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .hero-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 320px;
+            letter-spacing: 0;
+            text-transform: none;
+            margin-top: 12px;
+            font-weight: 400;
+        }
+
+        /* CARTE CENTRALE 3D FLIP */
+        .card-3d-box {
+            position: relative;
+            width: 320px;
+            height: 440px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s linear;
+            z-index: 2;
+        }
+
+        .card-side {
+            position: absolute;
+            inset: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--border-line-bold);
+            background: #ffffff;
+        }
+
+        .card-front {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 30%, rgba(24,24,27,0.85) 100%),
+                        url('assets/img/portfolio/thumbnails/portail12.png') center/cover no-repeat;
+            color: #ffffff;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #ffffff;
+            border: 2px solid var(--accent-purple);
+        }
+
+        .card-badge-circle {
+            position: absolute;
+            bottom: -15px;
+            left: -15px;
+            width: 78px;
+            height: 78px;
+            background: var(--accent-purple);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Antonio', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            line-height: 1;
+            box-shadow: 0 10px 24px rgba(94, 103, 230, 0.35);
+            transform: translateZ(40px);
+        }
+
+        /* CONTENEUR GÉNÉRAL */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 90px 32px;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            color: var(--accent-purple);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2.4rem, 4.8vw, 4rem);
+            text-transform: uppercase;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+        }
+
+        /* ACCORDÉONS PORTAVIA */
+        .accordion-item-custom {
+            border-bottom: 1px solid var(--border-line-bold);
+            padding: 22px 0;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .accordion-item-custom:hover {
+            border-color: var(--text-main);
+        }
+
+        .accordion-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-number-title {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .accordion-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-line-bold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .accordion-body-custom {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), margin-top 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .accordion-item-custom.active .accordion-body-custom {
+            max-height: 200px;
+            margin-top: 14px;
+        }
+
+        .accordion-item-custom.active .accordion-icon {
+            transform: rotate(180deg);
+            background: #18181b;
+            color: #ffffff;
+            border-color: #18181b;
+        }
+
+        /* CARTES PROJETS FULL */
+        .project-card-full {
+            background: var(--bg-card);
+            border-radius: 26px;
+            border: 1px solid var(--border-line-bold);
+            overflow: hidden;
+            margin-bottom: 36px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card-full:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 48px -10px rgba(0, 0, 0, 0.12);
+        }
+
+        .project-img-box {
+            position: relative;
+            min-height: 340px;
+            background: #e4e4e7;
+            overflow: hidden;
+        }
+
+        .project-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card-full:hover .project-img-box img {
+            transform: scale(1.04);
+        }
+
+        .project-content {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-badge-tag {
+            display: inline-block;
+            background: rgba(94, 103, 230, 0.1);
+            color: var(--accent-purple);
+            padding: 4px 14px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+            width: max-content;
+        }
+
+        .badge-school {
+            background: rgba(24, 24, 27, 0.08);
+            color: var(--text-main);
+        }
+
+        .project-name {
+            font-family: 'Antonio', sans-serif;
+            font-size: 2.3rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 24px;
+        }
+
+        .project-tech-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .project-tech-pills span {
+            background: var(--bg-card-sub);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3f3f46;
+        }
+
+        .btn-project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-purple);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: gap 0.2s ease;
+        }
+
+        .btn-project-link:hover {
+            gap: 12px;
+        }
+
+        /* BANNIÈRE SYNTHÈSE E5 */
+        .e5-banner {
+            background: #ffffff;
+            border: 1px solid var(--border-line-bold);
+            border-radius: 26px;
+            padding: 56px 36px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn-download-ods {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #18181b;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download-ods:hover {
+            background: var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        /* SECTION À PROPOS */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
+            align-items: stretch;
+        }
+
+        .about-photo {
+            min-height: 430px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--border-line-bold);
+            background: linear-gradient(145deg, rgba(94,103,230,0.18), rgba(255,255,255,0.1)), url('assets/img/portfolio/thumbnails/portail12.png') center/cover no-repeat;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-lead {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.15;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .about-copy {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-copy p + p {
+            margin-top: 14px;
+        }
+
+        .about-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .about-value {
+            border: 1px solid var(--border-line-bold);
+            border-radius: 16px;
+            padding: 16px;
+            background: rgba(255,255,255,0.55);
+        }
+
+        .about-value strong {
+            display: block;
+            color: var(--accent-purple);
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.15rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .about-value span {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border-line);
+            padding: 50px 32px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-text-left, .hero-text-right {
+                position: static;
+                text-align: center;
+            }
+            .hero-sticky-viewport {
+                flex-direction: column;
+                padding-top: 110px;
+                gap: 20px;
+            }
+            .card-3d-box {
+                width: 260px;
+                height: 360px;
+            }
+            .project-card-full {
+                grid-template-columns: 1fr;
+            }
+            .project-content {
+                padding: 28px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .about-photo {
+                min-height: 340px;
+            }
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body id="page-top">
+
+    <!-- NAVIGATION FLOTTANTE TOUJOURS COMPLÈTE -->
+    <div class="pill-nav-container">
+        <nav class="pill-nav">
+            <div class="nav-avatar">
+                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Lorenzo Pace">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#page-top">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets-travail">Projets Travail</a></li>
+                <li><a href="#projets-ecole">Projets École</a></li>
+                <li><a href="#synthese">Épreuve E5</a></li>
+            </ul>
+            <a href="mailto:contact@lorenzopace.fr" class="btn-nav-action">Contact</a>
+        </nav>
+    </div>
+
+    <!-- HERO SECTION AVEC FLIP 3D AU SCROLL -->
+    <div class="hero-sticky-wrap" id="heroWrap">
+        <div class="hero-sticky-viewport">
+            
+            <!-- Accroche Gauche -->
+            <div class="hero-text-left">
+                <div class="hero-subtag">Marine Nationale • ALAVIA</div>
+                LORENZO<br>PACE
+            </div>
+
+            <!-- Carte centrale 3D Flip -->
+            <div class="card-3d-box" id="card3D">
+                <div class="card-side card-front">
+                    <div style="font-family:'Antonio'; font-size:1.4rem; text-transform:uppercase;">Développeur Full-Stack</div>
+                    <div style="font-size:0.85rem; color:#e4e4e7;">BTS SIO SLAM — 2ème année</div>
+                </div>
+                <div class="card-side card-back">
+                    <div>
+                        <div style="color:var(--accent-purple); font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; font-weight:700; margin-bottom:12px;">Environnement Métier</div>
+                        <h4 style="font-family:'Antonio'; font-size:1.8rem; text-transform:uppercase; line-height:1.1; margin-bottom:14px;">Marine Nationale<br>ALAVIA</h4>
+                        <p style="color:var(--text-muted); font-size:0.88rem;">Conception d'applications métiers, sécurisation des flux et maintien opérationnel.</p>
+                    </div>
+                    <div style="border-top:1px solid var(--border-line-bold); padding-top:14px;">
+                        <span style="font-family:'Antonio'; font-size:1.15rem; color:var(--accent-purple);">PHP • LARAVEL • LIVEWIRE • JAVA</span>
+                    </div>
+                </div>
+                <div class="card-badge-circle">
+                    <span>SLAM</span>
+                    <span style="font-size:0.75rem; color:rgba(255,255,255,0.75);">2026</span>
+                </div>
+            </div>
+
+            <!-- Accroche Droite -->
+            <div class="hero-text-right">
+                <div class="hero-subtag" style="text-align:right;">Solutions Logicielles</div>
+                WEB &<br>LOGICIEL
+                <p class="hero-description">Architecture d'applications dynamiques et modélisation de bases de données relationnelles.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- SECTION À PROPOS -->
+    <section class="section-container" id="apropos">
+        <div class="section-header">
+            <div class="section-label">Qui suis-je ?</div>
+            <h2 class="section-title">À propos de moi</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-photo" role="img" aria-label="Lorenzo Pace"></div>
+            <div class="about-content">
+                <h3 class="about-lead">Curieux, rigoureux et animé par l’envie de créer des solutions utiles.</h3>
+                <div class="about-copy">
+                    <p>
+                        Étudiant en BTS SIO option SLAM, je me forme au développement d’applications web et logicielles modernes. Passionné par la création numérique, j’aime transformer des besoins concrets en solutions fiables, accessibles et faciles à utiliser.
+                    </p>
+                    <p>
+                        Actuellement en alternance à la Marine Nationale au sein d’ALAVIA, j’évolue dans un environnement exigeant où je participe à la conception d’applications métiers. Cette expérience développe mon sens des responsabilités, ma capacité d’adaptation et mon souci de la qualité.
+                    </p>
+                    <p>
+                        Autonome, persévérant et toujours prêt à apprendre, je souhaite mettre mes compétences techniques au service de projets innovants tout en continuant à progresser auprès d’équipes expérimentées.
+                    </p>
+                </div>
+
+                <div class="about-values">
+                    <div class="about-value">
+                        <strong>Rigueur</strong>
+                        <span>Code structuré & qualité</span>
+                    </div>
+                    <div class="about-value">
+                        <strong>Autonomie</strong>
+                        <span>Initiative & adaptation</span>
+                    </div>
+                    <div class="about-value">
+                        <strong>Esprit d’équipe</strong>
+                        <span>Échange & collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- SECTION COMPÉTENCES / ACCORDÉONS -->
+    <section class="section-container" id="competences">
+        <div class="section-header">
+            <div class="section-label">Ce que je maîtrise</div>
+            <h2 class="section-title">Compétences Techniques</h2>
+        </div>
+
+        <div class="accordion-item-custom" onclick="toggleAccordion(this)">
+            <div class="accordion-top">
+                <div class="accordion-number-title">
+                    <span style="color:var(--accent-purple);">01.</span> Web & Frameworks Réactifs
+                </div>
+                <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
+            </div>
+            <div class="accordion-body-custom">
+                Développement d'applications web dynamiques sans rechargement sous <strong>PHP 8, Laravel, Livewire</strong>, React, TypeScript et Tailwind CSS. Intégration de composants réactifs et contrôle d'accès.
+            </div>
+        </div>
+
+        <div class="accordion-item-custom" onclick="toggleAccordion(this)">
+            <div class="accordion-top">
+                <div class="accordion-number-title">
+                    <span style="color:var(--accent-purple);">02.</span> Génie Logiciel & POO
+                </div>
+                <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
+            </div>
+            <div class="accordion-body-custom">
+                Conception logicielle orientée objet avec <strong>Java (JDBC, JUnit 5, Spring Boot)</strong> et Python. Application rigoureuse des design patterns (MVC, DAO) et tests unitaires automatisés.
+            </div>
+        </div>
+
+        <div class="accordion-item-custom" onclick="toggleAccordion(this)">
+            <div class="accordion-top">
+                <div class="accordion-number-title">
+                    <span style="color:var(--accent-purple);">03.</span> Données & Modélisation Relationnelle
+                </div>
+                <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
+            </div>
+            <div class="accordion-body-custom">
+                Modélisation conceptuelle et logique (MCD / MLD), requêtes SQL complexes, procédures stockées, triggers et administration de bases sous <strong>PostgreSQL et MySQL</strong>.
+            </div>
+        </div>
+
+        <div class="accordion-item-custom" onclick="toggleAccordion(this)">
+            <div class="accordion-top">
+                <div class="accordion-number-title">
+                    <span style="color:var(--accent-purple);">04.</span> Déploiement & Méthodes Agiles
+                </div>
+                <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
+            </div>
+            <div class="accordion-body-custom">
+                Gestion de versions sous <strong>Git / GitHub</strong>, conteneurisation <strong>Docker</strong>, maintien en condition opérationnelle du parc applicatif et gestion de sprint en équipe.
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- ============================================== -->
+    <!-- SECTION 1 : PROJETS TRAVAIL (ALTERNANCE)        -->
+    <!-- ============================================== -->
+    <section class="section-container" id="projets-travail">
+        <div class="section-header">
+            <div class="section-label">En Entreprise • Marine Nationale (ALAVIA)</div>
+            <h2 class="section-title">Projets Professionnels</h2>
+        </div>
+
+        <!-- Projet 1 : Portail CRFT -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Portail CRFT">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag">Alternance Marine Nationale</span>
+                    <h3 class="project-name">Portail CRFT</h3>
+                    <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour les agents.</p>
+                    <div class="project-tech-pills">
+                        <span>PHP 8</span>
+                        <span>Laravel</span>
+                        <span>Livewire</span>
+                        <span>PostgreSQL</span>
+                        <span>Tailwind CSS</span>
+                    </div>
+                </div>
+                <a href="projet-crft.html" class="btn-project-link">
+                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- ============================================== -->
+    <!-- SECTION 2 : PROJETS ÉCOLE (BTS SIO SLAM)        -->
+    <!-- ============================================== -->
+    <section class="section-container" id="projets-ecole">
+        <div class="section-header">
+            <div class="section-label">Formation BTS SIO SLAM</div>
+            <h2 class="section-title">Projets École & Examen</h2>
+        </div>
+
+        <!-- Projet École 1 : GSB -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/3.jpg" alt="Laboratoire GSB">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag badge-school">Projet Examen E5</span>
+                    <h3 class="project-name">Laboratoire GSB</h3>
+                    <p class="project-desc">Informatisation de la gestion et validation des fiches de frais des visiteurs médicaux et comptables.</p>
+                    <div class="project-tech-pills">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>Architecture MVC</span>
+                        <span>PDO</span>
+                    </div>
+                </div>
+                <a href="projet-gsb.html" class="btn-project-link">
+                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Projet École 2 : OSAQUIZZ -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/2.jpg" alt="OSAQUIZZ">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag badge-school">Application Web Interactive</span>
+                    <h3 class="project-name">OSAQUIZZ</h3>
+                    <p class="project-desc">Application dynamique de quiz et questionnaires chronométrés avec calcul des scores en temps réel.</p>
+                    <div class="project-tech-pills">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Tailwind CSS</span>
+                        <span>REST API</span>
+                    </div>
+                </div>
+                <a href="projet-osaquizz.html" class="btn-project-link">
+                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Projet École 3 : Nolark -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/4.jpg" alt="Nolark">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag badge-school">Projet 1ère Année</span>
+                    <h3 class="project-name">Nolark</h3>
+                    <p class="project-desc">Catalogue interactif de casques moto avec validation client par expressions régulières et respect des normes W3C.</p>
+                    <div class="project-tech-pills">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Responsive Design</span>
+                    </div>
+                </div>
+                <a href="projet-nolark.html" class="btn-project-link">
+                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Projet École 4 : Chocolate'in -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/5.jpg" alt="Chocolate'in">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag badge-school">Projet Formation</span>
+                    <h3 class="project-name">Chocolate'in</h3>
+                    <p class="project-desc">Application web e-commerce et gestion commerciale de stock pour artisan chocolatier.</p>
+                    <div class="project-tech-pills">
+                        <span>PHP</span>
+                        <span>MySQL</span>
+                        <span>JavaScript</span>
+                        <span>CSS3</span>
+                    </div>
+                </div>
+                <a href="projet-chocolatein.html" class="btn-project-link">
+                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- BANNIÈRE TABLEAU SYNTHÈSE E5 -->
+    <section class="section-container" id="synthese">
+        <div class="e5-banner">
+            <div class="section-label">Épreuve Orale E5 • BTS SIO 2026</div>
+            <h3 style="font-family:'Antonio'; font-size:clamp(2rem, 4vw, 3.2rem); text-transform:uppercase; margin-top:6px;">Tableau de Synthèse Officiel</h3>
+            <p style="color:var(--text-muted); max-width:620px; margin:12px auto 0; font-size:0.95rem;">
+                Tableau récapitulatif officiel répertoriant l'ensemble de mes situations professionnelles et compétences B1/B2 validées pour le BTS SIO option SLAM.
+            </p>
+            <a href="epreuve-e5.html" class="btn-download-ods">
+                <i class="bi bi-file-earmark-spreadsheet"></i> Détails de l'Épreuve E5
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Lorenzo Pace — Développeur Web & Logiciel | BTS SIO option SLAM</p>
+    </footer>
+
+    <!-- SCRIPT DU FLIP 3D AU SCROLL & ACCORDÉON -->
+    <script>
+        // Flip 3D fluide au défilement
+        window.addEventListener('scroll', () => {
+            const wrap = document.getElementById('heroWrap');
+            const card = document.getElementById('card3D');
+            if (!wrap || !card) return;
+
+            const rect = wrap.getBoundingClientRect();
+            const total = wrap.offsetHeight - window.innerHeight;
+            const current = Math.max(0, -rect.top);
+            const progress = Math.min(1, current / total);
+
+            // Rotation 3D de 0 à 180deg
+            const rotY = progress * 180;
+            const transY = progress * 24;
+
+            card.style.transform = `translateY(${transY}px) rotateY(${rotY}deg)`;
+        });
+
+        // Accordéons interactifs
+        function toggleAccordion(element) {
+            const isOpen = element.classList.contains('active');
+            document.querySelectorAll('.accordion-item-custom').forEach(item => item.classList.remove('active'));
+            if (!isOpen) {
+                element.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

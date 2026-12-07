@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Épreuve E5 — BTS SIO SLAM | Lorenzo Pace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root { --bg:#f7f7f8; --text:#18181b; --muted:#71717a; --accent:#5e67e6; --line:rgba(24,24,27,.12); --white:#fff; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.7; }
+        a { color:inherit; text-decoration:none; }
+        .header { max-width:1100px; margin:auto; padding:90px 24px 45px; }
+        .back { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-weight:600; margin-bottom:28px; }
+        .back:hover { color:var(--accent); }
+        .tag { color:var(--accent); background:rgba(94,103,230,.1); border-radius:999px; padding:6px 14px; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+        h1 { font-family:'Antonio',sans-serif; font-size:clamp(3rem,7vw,5.8rem); line-height:.95; text-transform:uppercase; margin:20px 0; }
+        .intro { max-width:760px; color:var(--muted); font-size:1.08rem; }
+        main { max-width:1100px; margin:auto; padding:20px 24px 100px; }
+        .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:42px; }
+        .summary-card, .card { background:var(--white); border:1px solid var(--line); border-radius:22px; box-shadow:0 12px 35px rgba(24,24,27,.05); }
+        .summary-card { padding:24px; }
+        .summary-card i { color:var(--accent); font-size:1.5rem; }
+        .summary-card strong { display:block; font-family:'Antonio',sans-serif; font-size:1.35rem; text-transform:uppercase; margin:8px 0 4px; }
+        .summary-card span { color:var(--muted); font-size:.88rem; }
+        .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:24px; }
+        .card { padding:34px; }
+        .card + .card { margin-top:24px; }
+        h2 { font-family:'Antonio',sans-serif; font-size:2rem; text-transform:uppercase; margin-bottom:18px; }
+        h3 { font-size:1rem; margin:18px 0 8px; }
+        p, li { color:var(--muted); }
+        ul { list-style:none; }
+        .steps li { display:flex; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); }
+        .steps li:last-child { border:0; }
+        .number { flex:0 0 34px; height:34px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; font-family:'Antonio',sans-serif; }
+        .competence { padding:16px 0; border-bottom:1px solid var(--line); }
+        .competence:last-child { border:0; }
+        .competence strong { color:var(--accent); font-size:.78rem; text-transform:uppercase; }
+        .competence h3 { margin:4px 0; color:var(--text); }
+        @media(max-width:850px) { .summary,.grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a class="back" href="index.html#synthese"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+        <span class="tag">BTS SIO • Option SLAM</span>
+        <h1>L'épreuve E5</h1>
+        <p class="intro">L’épreuve E5, intitulée « Conception et maintenance de solutions informatiques », évalue votre capacité à prendre en charge des situations professionnelles liées au développement d’applications.</p>
+    </header>
+
+    <main>
+        <div class="summary">
+            <div class="summary-card"><i class="bi bi-clock"></i><strong>Oral</strong><span>Présentation individuelle devant le jury</span></div>
+            <div class="summary-card"><i class="bi bi-folder2-open"></i><strong>Portfolio</strong><span>Dossier présentant les situations professionnelles réalisées</span></div>
+            <div class="summary-card"><i class="bi bi-chat-square-text"></i><strong>Échange</strong><span>Questions techniques sur vos réalisations</span></div>
+        </div>
+
+        <div class="grid">
+            <div>
+                <section class="card">
+                    <h2>Ce qui est évalué</h2>
+                    <p>Le jury vérifie que vous savez analyser un besoin, concevoir une solution, programmer, tester, mettre en production et assurer sa maintenance. Les situations présentées doivent être réelles, personnelles et reliées aux compétences du référentiel.</p>
+                    <h3>Exemples de réalisations possibles</h3>
+                    <ul class="steps">
+                        <li><span class="number">1</span><span><strong>Développement applicatif :</strong> création ou modification d’une application web ou logicielle.</span></li>
+                        <li><span class="number">2</span><span><strong>Traitement des données :</strong> modélisation, requêtes SQL et administration d’une base relationnelle.</span></li>
+                        <li><span class="number">3</span><span><strong>Maintenance :</strong> correction d’un incident, évolution fonctionnelle ou amélioration technique.</span></li>
+                        <li><span class="number">4</span><span><strong>Documentation :</strong> rédaction technique, tests, procédure de déploiement et suivi des réalisations.</span></li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2>Déroulement de l’oral</h2>
+                    <ul class="steps">
+                        <li><span class="number">1</span><span><strong>Présentation du parcours :</strong> contexte professionnel, missions et choix technologiques.</span></li>
+                        <li><span class="number">2</span><span><strong>Présentation des situations :</strong> explication des objectifs, difficultés, réalisations et résultats.</span></li>
+                        <li><span class="number">3</span><span><strong>Entretien avec le jury :</strong> approfondissement technique et vérification des compétences.</span></li>
+                        <li><span class="number">4</span><span><strong>Conclusion :</strong> bilan des acquis et perspectives d’évolution professionnelle.</span></li>
+                    </ul>
+                </section>
+            </div>
+
+            <aside>
+                <section class="card">
+                    <h2>Compétences mobilisées</h2>
+                    <div class="competence"><strong>B1</strong><h3>Support et mise à disposition</h3><p>Gestion des incidents, suivi des changements et mise à disposition des services.</p></div>
+                    <div class="competence"><strong>B1.1</strong><h3>Analyse du besoin</h3><p>Recueil des besoins, définition des contraintes et cadrage fonctionnel.</p></div>
+                    <div class="competence"><strong>B2</strong><h3>Conception applicative</h3><p>Architecture, programmation, sécurité, données et documentation technique.</p></div>
+                    <div class="competence"><strong>B2.1 à B2.5</strong><h3>Développement de solutions</h3><p>Conception, réalisation, tests, maintenance et mise en production.</p></div>
+                </section>
+
+                <section class="card">
+                    <h2>Mon dossier E5</h2>
+                    <p>Les situations présentées sont illustrées par mes réalisations professionnelles chez la Marine Nationale et par mes projets scolaires : GSB, OSAQUIZZ, Nolark et Chocolate’in.</p>
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
