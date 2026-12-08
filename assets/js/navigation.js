@@ -1,5 +1,8 @@
 (() => {
     const navMarkup = `
+        <div class="reading-progress" role="progressbar" aria-label="Progression dans la page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="reading-progress-bar"></span>
+        </div>
         <div class="pill-nav-container">
             <nav class="pill-nav" aria-label="Navigation principale">
                 <a class="nav-avatar" href="index.html#page-top" aria-label="Accueil">
@@ -44,6 +47,50 @@
         </div>`;
 
     document.body.insertAdjacentHTML('afterbegin', navMarkup);
+
+    const readingProgress = document.querySelector('.reading-progress');
+    const readingProgressBar = readingProgress?.querySelector('.reading-progress-bar');
+
+    function updateReadingProgress() {
+        if (!readingProgress || !readingProgressBar) return;
+
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+            ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+            : 100;
+
+        readingProgressBar.style.transform = `scaleX(${progress / 100})`;
+        readingProgress.setAttribute('aria-valuenow', String(Math.round(progress)));
+    }
+
+    const revealTargets = [...document.querySelectorAll('.section-container > *')];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+
+        revealTargets.forEach((element, index) => {
+            element.classList.add('scroll-reveal');
+            element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 80}ms`);
+            revealObserver.observe(element);
+        });
+
+        window.addEventListener('scroll', () => {
+            revealTargets.forEach(element => {
+                if (element.getBoundingClientRect().bottom < 0) {
+                    element.classList.add('is-visible');
+                    revealObserver.unobserve(element);
+                }
+            });
+        }, { passive: true });
+    }
 
     const contactMenuWrap = document.querySelector('.contact-menu-wrap');
     const contactButton = contactMenuWrap?.querySelector('.btn-nav-action');
@@ -127,6 +174,8 @@
     }
 
     function updateFromScroll() {
+        updateReadingProgress();
+
         if (!isHomePage) {
             activate(sectionByPage[pageName] || 'page-top');
             return;
