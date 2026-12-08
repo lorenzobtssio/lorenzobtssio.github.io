@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
 
     <style>
         :root {
@@ -73,82 +74,6 @@
             font-size: 0.7rem;
             color: var(--text-muted);
             letter-spacing: 2px;
-        }
-
-        /* NAVIGATION FLOTTANTE TOUJOURS COMPLÈTE (FIXE, SANS RÉDUCTION) */
-        .pill-nav-container {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-            width: max-content;
-            max-width: 95vw;
-        }
-
-        .pill-nav {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-            background: var(--pill-bg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border-line-bold);
-            border-radius: 9999px;
-            padding: 8px 12px 8px 8px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        .nav-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            background: var(--accent-purple);
-            border: 1px solid var(--border-line-bold);
-        }
-
-        .nav-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-purple);
-        }
-
-        .btn-nav-action {
-            background: #18181b;
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 0.82rem;
-            padding: 8px 20px;
-            border-radius: 9999px;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .btn-nav-action:hover {
-            background: var(--accent-purple);
-            transform: scale(1.03);
         }
 
         /* HERO SECTION AVEC FLIP 3D */
@@ -241,7 +166,7 @@
             justify-content: flex-end;
             padding: 24px;
             background: linear-gradient(180deg, rgba(255,255,255,0) 30%, rgba(24,24,27,0.85) 100%),
-                        url('assets/img/portfolio/thumbnails/portail12.png') center/cover no-repeat;
+                        url('assets/img/profile.png') center/cover no-repeat;
             color: #ffffff;
         }
 
@@ -274,6 +199,37 @@
             line-height: 1;
             box-shadow: 0 10px 24px rgba(94, 103, 230, 0.35);
             transform: translateZ(40px);
+        }
+
+        .card-badge-circle {
+            overflow: hidden;
+        }
+
+        .badge-image-wrap {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: 50%;
+            animation: badge-bounce 1.8s ease-in-out infinite;
+        }
+
+        .badge-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.65);
+            transform-origin: center 31%;
+        }
+
+        @keyframes badge-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .badge-image-wrap {
+                animation: none;
+            }
         }
 
         /* CONTENEUR GÉNÉRAL */
@@ -598,9 +554,6 @@
             .project-content {
                 padding: 28px;
             }
-            .nav-links {
-                display: none;
-            }
             .about-grid {
                 grid-template-columns: 1fr;
                 gap: 28px;
@@ -616,24 +569,6 @@
 </head>
 <body id="page-top">
 
-    <!-- NAVIGATION FLOTTANTE TOUJOURS COMPLÈTE -->
-    <div class="pill-nav-container">
-        <nav class="pill-nav">
-            <div class="nav-avatar">
-                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Lorenzo Pace">
-            </div>
-            <ul class="nav-links">
-                <li><a href="#page-top">Accueil</a></li>
-                <li><a href="#apropos">À propos</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#projets-travail">Projets Travail</a></li>
-                <li><a href="#projets-ecole">Projets École</a></li>
-                <li><a href="#synthese">Épreuve E5</a></li>
-            </ul>
-            <a href="mailto:contact@lorenzopace.fr" class="btn-nav-action">Contact</a>
-        </nav>
-    </div>
-
     <!-- HERO SECTION AVEC FLIP 3D AU SCROLL -->
     <div class="hero-sticky-wrap" id="heroWrap">
         <div class="hero-sticky-viewport">
@@ -648,29 +583,29 @@
             <div class="card-3d-box" id="card3D">
                 <div class="card-side card-front">
                     <div style="font-family:'Antonio'; font-size:1.4rem; text-transform:uppercase;">Développeur Full-Stack</div>
-                    <div style="font-size:0.85rem; color:#e4e4e7;">BTS SIO SLAM — 2ème année</div>
+                    <div style="font-size:0.85rem; color:#e4e4e7;">Etudiant - BTS SIO SLAM</div>
                 </div>
                 <div class="card-side card-back">
                     <div>
                         <div style="color:var(--accent-purple); font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; font-weight:700; margin-bottom:12px;">Environnement Métier</div>
                         <h4 style="font-family:'Antonio'; font-size:1.8rem; text-transform:uppercase; line-height:1.1; margin-bottom:14px;">Marine Nationale<br>ALAVIA</h4>
-                        <p style="color:var(--text-muted); font-size:0.88rem;">Conception d'applications métiers, sécurisation des flux et maintien opérationnel.</p>
+                        <p style="color:var(--text-muted); font-size:0.88rem;">Conception d'applications métiers, maintien et modernisation .</p>
                     </div>
                     <div style="border-top:1px solid var(--border-line-bold); padding-top:14px;">
-                        <span style="font-family:'Antonio'; font-size:1.15rem; color:var(--accent-purple);">PHP • LARAVEL • LIVEWIRE • JAVA</span>
+                        <span style="font-family:'Antonio'; font-size:1.15rem; color:var(--accent-purple);">PHP • LARAVEL • POO • JAVA</span>
                     </div>
                 </div>
-                <div class="card-badge-circle">
-                    <span>SLAM</span>
-                    <span style="font-size:0.75rem; color:rgba(255,255,255,0.75);">2026</span>
+                <div class="card-badge-circle" role="img" aria-label="Mème CR7 Absolute Cinema">
+                    <span class="badge-image-wrap" aria-hidden="true">
+                        <img src="assets/img/Capture%20d%27%C3%A9cran%202026-12-07%20161930.png" alt="">
+                    </span>
                 </div>
             </div>
 
             <!-- Accroche Droite -->
             <div class="hero-text-right">
                 <div class="hero-subtag" style="text-align:right;">Solutions Logicielles</div>
-                WEB &<br>LOGICIEL
-                <p class="hero-description">Architecture d'applications dynamiques et modélisation de bases de données relationnelles.</p>
+                WEB &<br>LOGICIELS
             </div>
 
         </div>
@@ -733,24 +668,24 @@
         <div class="accordion-item-custom" onclick="toggleAccordion(this)">
             <div class="accordion-top">
                 <div class="accordion-number-title">
-                    <span style="color:var(--accent-purple);">01.</span> Web & Frameworks Réactifs
+                    <span style="color:var(--accent-purple);">01.</span> Web & Frameworks
                 </div>
                 <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
             </div>
             <div class="accordion-body-custom">
-                Développement d'applications web dynamiques sans rechargement sous <strong>PHP 8, Laravel, Livewire</strong>, React, TypeScript et Tailwind CSS. Intégration de composants réactifs et contrôle d'accès.
+                Développement d'applications web dynamiques sans réactuaisation <strong>PHP, Laravel, Livewire</strong>, React, TypeScript et Tailwind et Bootstrap CSS. Intégration de composants réactifs et contrôle d'accès.
             </div>
         </div>
 
         <div class="accordion-item-custom" onclick="toggleAccordion(this)">
             <div class="accordion-top">
                 <div class="accordion-number-title">
-                    <span style="color:var(--accent-purple);">02.</span> Génie Logiciel & POO
+                    <span style="color:var(--accent-purple);">02.</span>  Logiciel & POO
                 </div>
                 <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
             </div>
             <div class="accordion-body-custom">
-                Conception logicielle orientée objet avec <strong>Java (JDBC, JUnit 5, Spring Boot)</strong> et Python. Application rigoureuse des design patterns (MVC, DAO) et tests unitaires automatisés.
+                Conception logicielle orientée objet avec <strong>Java (JDBC, JUnit 5, Spring Boot(pas encore utilisé))</strong>. Application rigoureuse des design patterns (MVC, DAO) et tests unitaires automatisés.
             </div>
         </div>
 
@@ -762,19 +697,19 @@
                 <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
             </div>
             <div class="accordion-body-custom">
-                Modélisation conceptuelle et logique (MCD / MLD), requêtes SQL complexes, procédures stockées, triggers et administration de bases sous <strong>PostgreSQL et MySQL</strong>.
+                Modélisation conceptuelle et logique (MCD / MLD), requêtes SQL complexes, procédures stockées et administration de bases sous <strong>PostgreSQL et MySQL</strong>.
             </div>
         </div>
 
         <div class="accordion-item-custom" onclick="toggleAccordion(this)">
             <div class="accordion-top">
                 <div class="accordion-number-title">
-                    <span style="color:var(--accent-purple);">04.</span> Déploiement & Méthodes Agiles
+                    <span style="color:var(--accent-purple);">04.</span> Déploiement & Méthodes De travail
                 </div>
                 <div class="accordion-icon"><i class="bi bi-chevron-down"></i></div>
             </div>
             <div class="accordion-body-custom">
-                Gestion de versions sous <strong>Git / GitHub</strong>, conteneurisation <strong>Docker</strong>, maintien en condition opérationnelle du parc applicatif et gestion de sprint en équipe.
+                Gestion de versions sous <strong>Git / GitHub</strong>, conteneurisation <strong>Docker</strong>, maintien et gestion d'applicatif.
             </div>
         </div>
     </section>
@@ -799,10 +734,33 @@
             <div class="project-content">
                 <div>
                     <span class="project-badge-tag">Alternance Marine Nationale</span>
-                    <h3 class="project-name">Portail CRFT</h3>
-                    <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour les agents.</p>
+                    <h3 class="project-name">Portail Mycelium </h3>
+                    <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour l'ensemble de l'état major d'alavia.</p>
                     <div class="project-tech-pills">
-                        <span>PHP 8</span>
+                        <span>PHP</span>
+                        <span>Laravel</span>
+                        <span>Livewire</span>
+                        <span>PostgreSQL</span>
+                        <span>Tailwind CSS</span>
+                    </div>
+                </div>
+                <a href="projet-myceliumhub.html" class="btn-project-link">
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Portail CRFT">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag">Alternance Marine Nationale</span>
+                    <h3 class="project-name">CRFT</h3>
+                    <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour l'ensemble de l'état major d'alavia.</p>
+                    <div class="project-tech-pills">
+                        <span>PHP</span>
                         <span>Laravel</span>
                         <span>Livewire</span>
                         <span>PostgreSQL</span>
@@ -810,10 +768,35 @@
                     </div>
                 </div>
                 <a href="projet-crft.html" class="btn-project-link">
-                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
+
+
+        <!-- Projet École 2 : OSAQUIZZ -->
+        <div class="project-card-full">
+            <div class="project-img-box">
+                <img src="assets/img/portfolio/thumbnails/2.jpg" alt="OSAQUIZZ">
+            </div>
+            <div class="project-content">
+                <div>
+                    <span class="project-badge-tag badge-school">Application Web Interactive</span>
+                    <h3 class="project-name">OSAQUIZZ</h3>
+                    <p class="project-desc">Application dynamique de quiz et questionnaires chronométrés avec calcul des scores en temps réel.</p>
+                    <div class="project-tech-pills">
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Tailwind CSS</span>
+                        <span>REST API</span>
+                    </div>
+                </div>
+                <a href="projet-osaquizz.html" class="btn-project-link">
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
     </section>
 
     <!-- LIGNE DE TRANSITION -->
@@ -846,34 +829,12 @@
                     </div>
                 </div>
                 <a href="projet-gsb.html" class="btn-project-link">
-                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
 
-        <!-- Projet École 2 : OSAQUIZZ -->
-        <div class="project-card-full">
-            <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/2.jpg" alt="OSAQUIZZ">
-            </div>
-            <div class="project-content">
-                <div>
-                    <span class="project-badge-tag badge-school">Application Web Interactive</span>
-                    <h3 class="project-name">OSAQUIZZ</h3>
-                    <p class="project-desc">Application dynamique de quiz et questionnaires chronométrés avec calcul des scores en temps réel.</p>
-                    <div class="project-tech-pills">
-                        <span>React</span>
-                        <span>Node.js</span>
-                        <span>Tailwind CSS</span>
-                        <span>REST API</span>
-                    </div>
-                </div>
-                <a href="projet-osaquizz.html" class="btn-project-link">
-                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
+        
         <!-- Projet École 3 : Nolark -->
         <div class="project-card-full">
             <div class="project-img-box">
@@ -892,7 +853,7 @@
                     </div>
                 </div>
                 <a href="projet-nolark.html" class="btn-project-link">
-                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
@@ -915,7 +876,7 @@
                     </div>
                 </div>
                 <a href="projet-chocolatein.html" class="btn-project-link">
-                    Consulter la fiche détaillée <i class="bi bi-arrow-right"></i>
+                    En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
         </div>
@@ -927,13 +888,11 @@
     <!-- BANNIÈRE TABLEAU SYNTHÈSE E5 -->
     <section class="section-container" id="synthese">
         <div class="e5-banner">
-            <div class="section-label">Épreuve Orale E5 • BTS SIO 2026</div>
-            <h3 style="font-family:'Antonio'; font-size:clamp(2rem, 4vw, 3.2rem); text-transform:uppercase; margin-top:6px;">Tableau de Synthèse Officiel</h3>
-            <p style="color:var(--text-muted); max-width:620px; margin:12px auto 0; font-size:0.95rem;">
-                Tableau récapitulatif officiel répertoriant l'ensemble de mes situations professionnelles et compétences B1/B2 validées pour le BTS SIO option SLAM.
-            </p>
+            <div class="section-label">BTS SIO SLAM • 2026</div>
+            <h3 style="font-family:'Antonio'; font-size:clamp(2rem, 4vw, 3.2rem); text-transform:uppercase; margin-top:6px;">Épreuve E5</h3>
+            
             <a href="epreuve-e5.html" class="btn-download-ods">
-                <i class="bi bi-file-earmark-spreadsheet"></i> Détails de l'Épreuve E5
+                <i class="bi bi-arrow-right-circle"></i> Consulter la page dédiée
             </a>
         </div>
     </section>
@@ -944,6 +903,7 @@
     </footer>
 
     <!-- SCRIPT DU FLIP 3D AU SCROLL & ACCORDÉON -->
+    <script src="assets/js/navigation.js"></script>
     <script>
         // Flip 3D fluide au défilement
         window.addEventListener('scroll', () => {
