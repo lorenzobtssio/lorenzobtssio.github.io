@@ -458,24 +458,13 @@
 
         /* SECTION À PROPOS */
         .about-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 48px;
-            align-items: stretch;
-        }
-
-        .about-photo {
-            min-height: 430px;
-            border-radius: 26px;
-            overflow: hidden;
-            border: 1px solid var(--border-line-bold);
-            background: linear-gradient(145deg, rgba(94,103,230,0.18), rgba(255,255,255,0.1)), url('assets/img/portfolio/thumbnails/portail12.png') center/cover no-repeat;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         .about-content {
             display: flex;
             flex-direction: column;
-            justify-content: center;
         }
 
         .about-lead {
@@ -554,13 +543,6 @@
             .project-content {
                 padding: 28px;
             }
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
-            .about-photo {
-                min-height: 340px;
-            }
             .about-values {
                 grid-template-columns: 1fr;
             }
@@ -622,7 +604,6 @@
         </div>
 
         <div class="about-grid">
-            <div class="about-photo" role="img" aria-label="Lorenzo Pace"></div>
             <div class="about-content">
                 <h3 class="about-lead">Curieux, rigoureux et animé par l’envie de créer des solutions utiles.</h3>
                 <div class="about-copy">
