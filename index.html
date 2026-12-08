@@ -321,6 +321,7 @@
 
         /* CARTES PROJETS FULL */
         .project-card-full {
+            position: relative;
             background: var(--bg-card);
             border-radius: 26px;
             border: 1px solid var(--border-line-bold);
@@ -329,6 +330,7 @@
             display: grid;
             grid-template-columns: 1.25fr 1fr;
             box-shadow: var(--shadow-card);
+            cursor: pointer;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
@@ -344,6 +346,19 @@
             overflow: hidden;
         }
 
+        .project-card-myelium .project-img-box {
+            display: grid;
+            place-items: center;
+            background: #e8eef8;
+        }
+
+        .project-card-myelium .project-img-box img {
+            width: 100%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
         .project-img-box img {
             width: 100%;
             height: 100%;
@@ -353,6 +368,51 @@
 
         .project-card-full:hover .project-img-box img {
             transform: scale(1.04);
+        }
+
+        .project-card-myelium:hover .project-img-box img {
+            transform: scale(1.015);
+        }
+
+        .project-visual-placeholder {
+            display: flex;
+            min-height: 340px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .project-placeholder-letters {
+            font-family: 'Antonio', sans-serif;
+            font-size: 8rem;
+            font-weight: 700;
+            line-height: 0.8;
+        }
+
+        .project-placeholder-label {
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .project-visual-nolark {
+            background: #e4e9ef;
+            color: #263547;
+        }
+
+        .project-visual-chocolatein {
+            background: #f0e2d9;
+            color: #633d32;
+        }
+
+        .project-visual-qhr {
+            background: #e8eef8;
+            color: #263547;
         }
 
         .project-content {
@@ -425,6 +485,19 @@
 
         .btn-project-link:hover {
             gap: 12px;
+        }
+
+        .btn-project-link::after {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            content: '';
+        }
+
+        .btn-project-link:focus-visible::after {
+            outline: 3px solid var(--accent-purple);
+            outline-offset: -5px;
+            border-radius: 26px;
         }
 
         /* BANNIÈRE SYNTHÈSE E5 */
@@ -539,6 +612,11 @@
             }
             .project-card-full {
                 grid-template-columns: 1fr;
+            }
+            .project-card-myelium .project-img-box {
+                min-height: 0;
+                align-self: start;
+                aspect-ratio: 3 / 1;
             }
             .project-content {
                 padding: 28px;
@@ -708,13 +786,13 @@
         </div>
 
         <!-- Projet 1 : Portail CRFT -->
-        <div class="project-card-full">
+        <div class="project-card-full project-card-myelium">
             <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Portail CRFT">
+            <img src="assets/img/projets/mycelium/tableau-de-bord.png" alt="Page d’accueil et tableau de bord de Mycelium Hub">
             </div>
             <div class="project-content">
                 <div>
-                    <span class="project-badge-tag">Alternance Marine Nationale</span>
+                    <span class="project-badge-tag">Application Web Interactive</span>
                     <h3 class="project-name">Portail Mycelium </h3>
                     <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour l'ensemble de l'état major d'alavia.</p>
                     <div class="project-tech-pills">
@@ -733,19 +811,20 @@
 
         <div class="project-card-full">
             <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/portail12.png" alt="Portail CRFT">
+                <img src="assets/img/projets/crft/list-crft.webp" alt="Liste floutée des comptes rendus de faits techniques du portail CRFT">
             </div>
             <div class="project-content">
                 <div>
-                    <span class="project-badge-tag">Alternance Marine Nationale</span>
+                    <span class="project-badge-tag">Application Web Interactive</span>
                     <h3 class="project-name">CRFT</h3>
-                    <p class="project-desc">Portail intranet unifié permettant la recherche instantanée, le référencement et la mise en favoris des outils métiers pour l'ensemble de l'état major d'alavia.</p>
+                    <p class="project-desc">Développé au sein de la Marine Nationale (ALAVIA), le CRFT centralise le suivi des comptes rendus de faits techniques. Il facilite leur recherche, leur traitement selon les rôles et la consultation de leur historique.</p>
                     <div class="project-tech-pills">
                         <span>PHP</span>
                         <span>Laravel</span>
                         <span>Livewire</span>
                         <span>PostgreSQL</span>
                         <span>Tailwind CSS</span>
+                        <span>GitHub</span>
                     </div>
                 </div>
                 <a href="projet-crft.html" class="btn-project-link">
@@ -755,21 +834,30 @@
         </div>
 
 
-        <!-- Projet École 2 : OSAQUIZZ -->
+        <!-- Projet École 2 : Référentiel QRH -->
         <div class="project-card-full">
             <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/2.jpg" alt="OSAQUIZZ">
+                <div class="project-visual-placeholder project-visual-qhr" role="img" aria-label="Référentiel de procédures d’urgence QRH">
+                    <span class="project-placeholder-letters" aria-hidden="true">QRH</span>
+                    <span class="project-placeholder-label" aria-hidden="true">Référentiel intranet</span>
+                </div>
             </div>
             <div class="project-content">
                 <div>
-                    <span class="project-badge-tag badge-school">Application Web Interactive</span>
-                    <h3 class="project-name">OSAQUIZZ</h3>
-                    <p class="project-desc">Application dynamique de quiz et questionnaires chronométrés avec calcul des scores en temps réel.</p>
+                    <span class="project-badge-tag badge-school">Application web intranet</span>
+                    <h3 class="project-name">Quiz Procédures d’Urgence</h3>
+                    <p class="project-desc">Consultation et administration d’un référentiel QRH organisé par appareil, avec une évolution quiz prévue mais pas encore livrée.</p>
                     <div class="project-tech-pills">
-                        <span>React</span>
-                        <span>Node.js</span>
-                        <span>Tailwind CSS</span>
-                        <span>REST API</span>
+                        <span>React 19</span>
+                        <span>TypeScript</span>
+                        <span>Vite 8</span>
+                        <span>TanStack Query</span>
+                        <span>Tailwind CSS 4</span>
+                        <span>Express 5</span>
+                        <span>PostgreSQL 17</span>
+                        <span>Drizzle ORM</span>
+                        <span>Zod 4</span>
+                        <span>OpenAPI 3.1</span>
                     </div>
                 </div>
                 <a href="projet-osaquizz.html" class="btn-project-link">
@@ -818,8 +906,9 @@
         
         <!-- Projet École 3 : Nolark -->
         <div class="project-card-full">
-            <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/4.jpg" alt="Nolark">
+            <div class="project-img-box project-visual-placeholder project-visual-nolark" role="img" aria-label="Nolark, visuel temporaire">
+                <span class="project-placeholder-letters" aria-hidden="true">NO</span>
+                <span class="project-placeholder-label" aria-hidden="true">Visuel temporaire</span>
             </div>
             <div class="project-content">
                 <div>
@@ -841,8 +930,9 @@
 
         <!-- Projet École 4 : Chocolate'in -->
         <div class="project-card-full">
-            <div class="project-img-box">
-                <img src="assets/img/portfolio/thumbnails/5.jpg" alt="Chocolate'in">
+            <div class="project-img-box project-visual-placeholder project-visual-chocolatein" role="img" aria-label="Chocolate'in, visuel temporaire">
+                <span class="project-placeholder-letters" aria-hidden="true">CH</span>
+                <span class="project-placeholder-label" aria-hidden="true">Visuel temporaire</span>
             </div>
             <div class="project-content">
                 <div>

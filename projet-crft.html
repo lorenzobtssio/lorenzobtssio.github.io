@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CRFT — Lorenzo Pace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/navigation.css">
+
+    <style>
+        :root {
+            --bg-color: #f7f7f8;
+            --bg-card: #ffffff;
+            --bg-card-sub: #f0f0f2;
+            --text-main: #18181b;
+            --text-muted: #71717a;
+            --accent-purple: #5e67e6;
+            --border-line: rgba(24, 24, 27, 0.08);
+            --border-line-bold: rgba(24, 24, 27, 0.14);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .header-project {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 24px 50px 24px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--accent-purple); }
+        .project-hero-title {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(2.8rem, 6.5vw, 5rem);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+        .project-tag {
+            background: rgba(94, 103, 230, 0.1);
+            color: var(--accent-purple);
+            padding: 4px 14px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .layout-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px 100px 24px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+        }
+        .media-banner {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-line-bold);
+            margin-bottom: 40px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+            background: #e4e4e7;
+        }
+        .media-banner img { width: 100%; display: block; }
+        .project-gallery {
+            margin-bottom: 44px;
+        }
+        .gallery-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .gallery-kicker {
+            color: var(--accent-purple);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .gallery-heading h2 {
+            margin-top: 3px;
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.65rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+        .gallery-count {
+            flex: 0 0 auto;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+        }
+        .gallery-stage {
+            position: relative;
+            display: grid;
+            aspect-ratio: 16 / 9;
+            min-height: 260px;
+            overflow: hidden;
+            place-items: center;
+            border: 1px solid rgba(24, 24, 27, 0.1);
+            border-radius: 16px;
+            background: #101827;
+            box-shadow: 0 18px 42px rgba(16, 24, 39, 0.16);
+            touch-action: pan-y;
+        }
+        .gallery-slide {
+            width: 100%;
+            height: 100%;
+            grid-area: 1 / 1;
+            margin: 0;
+            animation: gallery-reveal 260ms ease both;
+        }
+        .gallery-slide[hidden] {
+            display: none;
+        }
+        .gallery-image-button {
+            display: block;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            overflow: hidden;
+            border: 0;
+            background: transparent;
+            cursor: zoom-in;
+        }
+        .gallery-image-button:focus-visible {
+            outline: 3px solid #b6f27c;
+            outline-offset: -5px;
+        }
+        .gallery-image-button img,
+        .gallery-slide video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .video-fallback {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            overflow: hidden;
+            place-items: center;
+            background: #101827;
+            color: #ffffff;
+            text-align: center;
+        }
+        .video-fallback[hidden] { display: none; }
+        .video-fallback > img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.28;
+            filter: blur(2px);
+        }
+        .video-fallback-content {
+            position: relative;
+            max-width: 430px;
+            padding: 24px;
+        }
+        .video-fallback-content > i {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffffff;
+            font-size: 1.7rem;
+        }
+        .video-fallback-content strong {
+            display: block;
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        .video-fallback-content p {
+            margin-top: 6px;
+            color: rgba(255,255,255,0.78);
+            font-size: 0.76rem;
+        }
+        .video-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 13px;
+            padding: 9px 13px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #18181b;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .gallery-arrow {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            background: rgba(16,24,39,0.74);
+            color: #ffffff;
+            cursor: pointer;
+            transform: translateY(-50%);
+            transition: background 160ms ease, transform 160ms ease;
+            backdrop-filter: blur(8px);
+        }
+        .gallery-arrow:hover {
+            background: var(--accent-purple);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .gallery-arrow:focus-visible,
+        .gallery-thumb:focus-visible {
+            outline: 3px solid #b6f27c;
+            outline-offset: 3px;
+        }
+        .gallery-arrow-previous { left: 12px; }
+        .gallery-arrow-next { right: 12px; }
+        .image-lightbox[hidden] { display: none; }
+        .image-lightbox {
+            position: fixed;
+            z-index: 2000;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+            background: rgba(12, 16, 25, 0.9);
+            animation: lightbox-fade-in 180ms ease both;
+        }
+        .image-lightbox img {
+            display: block;
+            max-width: min(94vw, 1500px);
+            max-height: 88vh;
+            border-radius: 8px;
+            object-fit: contain;
+            box-shadow: 0 24px 70px rgba(0,0,0,0.38);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 22px;
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,0.45);
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .lightbox-close:hover,
+        .lightbox-close:focus-visible {
+            outline: none;
+            background: #5e67e6;
+        }
+        .lightbox-caption {
+            position: absolute;
+            right: 76px;
+            bottom: 20px;
+            left: 24px;
+            color: rgba(255,255,255,0.82);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        @keyframes lightbox-fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .gallery-caption {
+            min-height: 24px;
+            margin-top: 9px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        .gallery-thumbnails {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .project-gallery-crft .gallery-thumbnails {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .project-gallery-crft .gallery-thumb {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 7px;
+            text-align: center;
+        }
+        .project-gallery-crft .gallery-thumb img {
+            width: 100%;
+            height: 58px;
+            flex: 0 0 58px;
+        }
+        .project-gallery-crft .gallery-thumb-label {
+            font-weight: 700;
+        }
+        .gallery-thumb {
+            position: relative;
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            gap: 10px;
+            padding: 7px;
+            overflow: hidden;
+            border: 1px solid var(--border-line-bold);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+        }
+        .gallery-thumb:hover {
+            transform: translateY(-2px);
+        }
+        .gallery-thumb[aria-pressed="true"] {
+            border-color: var(--accent-purple);
+            background: rgba(94,103,230,0.07);
+            box-shadow: 0 0 0 1px var(--accent-purple);
+        }
+        .gallery-thumb img {
+            width: 68px;
+            height: 44px;
+            flex: 0 0 68px;
+            border-radius: 6px;
+            background: #e4e4e7;
+            object-fit: cover;
+        }
+        .gallery-thumb-label {
+            display: block;
+            overflow: hidden;
+            font-size: 0.74rem;
+            font-weight: 600;
+            line-height: 1.3;
+            text-overflow: ellipsis;
+        }
+        .gallery-thumb-type {
+            display: block;
+            margin-top: 3px;
+            color: var(--text-muted);
+            font-size: 0.65rem;
+        }
+        .gallery-video-thumb::after {
+            position: absolute;
+            top: 36px;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 10px solid #ffffff;
+            content: '';
+            filter: drop-shadow(0 1px 3px rgba(0,0,0,0.8));
+            transform: translate(-50%, -50%);
+        }
+        @keyframes gallery-reveal {
+            from { opacity: 0.55; transform: scale(0.992); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .sidebar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line-bold);
+            border-radius: 24px;
+            padding: 32px;
+            position: sticky;
+            top: 40px;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+        }
+        @media(max-width: 850px) {
+            .layout-grid { grid-template-columns: 1fr; }
+            .gallery-stage { min-height: 220px; }
+            .gallery-thumbnails { gap: 7px; }
+            .project-gallery-crft .gallery-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .gallery-thumb { flex-direction: column; align-items: stretch; gap: 5px; }
+            .gallery-thumb img { width: 100%; height: 56px; flex-basis: auto; }
+            .gallery-thumb-label { font-size: 0.68rem; }
+            .gallery-video-thumb::after { top: 35px; left: 50%; }
+        }
+        @media(max-width: 480px) {
+            .gallery-stage { min-height: 190px; border-radius: 12px; }
+            .gallery-arrow { width: 36px; height: 36px; }
+            .gallery-arrow-previous { left: 8px; }
+            .gallery-arrow-next { right: 8px; }
+            .gallery-thumb img { height: 46px; }
+            .image-lightbox { padding: 16px; }
+            .lightbox-close { top: 12px; right: 12px; }
+            .lightbox-caption { right: 16px; bottom: 12px; left: 16px; font-size: 0.75rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .image-lightbox { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-project">
+        <a href="index.html#projets-travail" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+        <div>
+            <span class="project-tag">Alternance | Marine Nationale</span>
+            <h1 class="project-hero-title">CRFT</h1>
+        </div>
+    </header>
+
+    <main class="layout-grid">
+        <div>
+            <section class="project-gallery project-gallery-crft" data-project-name="du  CRFT" aria-label="Galerie du  CRFT" tabindex="0">
+                <div class="gallery-heading">
+                    <div>
+                        <span class="gallery-kicker">Aperçu du projet</span>
+                        <h2>Dans l’application</h2>
+                    </div>
+                    <span class="gallery-count" aria-live="polite">01 / 05</span>
+                </div>
+                <div class="gallery-stage">
+                    <figure class="gallery-slide" data-caption="Écran de connexion et historique des versions du  CRFT">
+                        <button class="gallery-image-button" type="button" aria-label="Agrandir l’écran de connexion du  CRFT">
+                            <img src="assets/img/projets/crft/connexion.png" alt="Écran de connexion et journal des versions du  CRFT" fetchpriority="high">
+                        </button>
+                    </figure>
+                    <figure class="gallery-slide" data-caption="Liste des comptes rendus de faits techniques" hidden>
+                        <button class="gallery-image-button" type="button" aria-label="Agrandir la liste des CRFT">
+                            <img src="assets/img/projets/crft/list-crft.webp" alt="Liste floutée des CRFT avec filtres et statuts" loading="lazy">
+                        </button>
+                    </figure>
+                    <figure class="gallery-slide" data-caption="Statistiques et indicateurs du  CRFT" hidden>
+                        <button class="gallery-image-button" type="button" aria-label="Agrandir les statistiques CRFT">
+                            <img src="assets/img/projets/crft/statistiques-crft.png" alt="Tableau de statistiques CRFT et MRM" loading="lazy">
+                        </button>
+                    </figure>
+                    <figure class="gallery-slide" data-caption="Formulaire de modification d’un compte rendu CRFT" hidden>
+                        <button class="gallery-image-button" type="button" aria-label="Agrandir le formulaire de modification CRFT">
+                            <img src="assets/img/projets/crft/modification-crft.png" alt="Fenêtre de modification d’un CRFT avec son historique" loading="lazy">
+                        </button>
+                    </figure>
+                    <figure class="gallery-slide" data-caption="Démonstration vidéo du  CRFT" hidden>
+                        <video controls playsinline muted autoplay preload="metadata" loop data-codec="h264" poster="assets/img/projets/crft/list-crft.webp" aria-label="Démonstration vidéo du  CRFT">
+                            <source src="assets/img/projets/crft/demo.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            Votre navigateur ne prend pas en charge la lecture vidéo.
+                        </video>
+                        <div class="video-fallback" hidden>
+                            <img src="assets/img/projets/crft/list-crft.webp" alt="">
+                            <div class="video-fallback-content">
+                                <i class="bi bi-play-circle" aria-hidden="true"></i>
+                                <strong>Démo du  CRFT</strong>
+                                <p>La vidéo peut être téléchargée si sa lecture n’est pas prise en charge par ce navigateur.</p>
+                                <a class="video-download" href="assets/img/projets/crft/demo.mp4" download="demo--crft.mp4">
+                                    <i class="bi bi-download" aria-hidden="true"></i> Télécharger la vidéo
+                                </a>
+                            </div>
+                        </div>
+                    </figure>
+                    <button class="gallery-arrow gallery-arrow-previous" type="button" aria-label="Média précédent">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button class="gallery-arrow gallery-arrow-next" type="button" aria-label="Média suivant">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <p class="gallery-caption" aria-live="polite">Écran de connexion et historique des versions du  CRFT</p>
+                <div class="gallery-thumbnails" role="group" aria-label="Choisir un média">
+                    <button class="gallery-thumb" type="button" data-gallery-index="0" aria-pressed="true">
+                        <img src="assets/img/projets/crft/connexion.png" alt="" loading="lazy">
+                        <span class="gallery-thumb-label">Connexion</span>
+                    </button>
+                    <button class="gallery-thumb" type="button" data-gallery-index="1" aria-pressed="false">
+                        <img src="assets/img/projets/crft/list-crft.webp" alt="" loading="lazy">
+                        <span class="gallery-thumb-label">Liste des CRFT</span>
+                    </button>
+                    <button class="gallery-thumb" type="button" data-gallery-index="2" aria-pressed="false">
+                        <img src="assets/img/projets/crft/statistiques-crft.png" alt="" loading="lazy">
+                        <span class="gallery-thumb-label">Statistiques</span>
+                    </button>
+                    <button class="gallery-thumb" type="button" data-gallery-index="3" aria-pressed="false">
+                        <img src="assets/img/projets/crft/modification-crft.png" alt="" loading="lazy">
+                        <span class="gallery-thumb-label">Modification</span>
+                    </button>
+                    <button class="gallery-thumb gallery-video-thumb" type="button" data-gallery-index="4" aria-pressed="false">
+                        <img src="assets/img/projets/crft/list-crft.webp" alt="" loading="lazy">
+                        <span class="gallery-thumb-label">Démonstration</span>
+                    </button>
+                </div>
+            </section>
+
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Contexte & Enjeux</h3>
+            <p style="color:var(--text-muted); margin-bottom:36px; font-size:0.98rem;">Développé au sein de la Marine Nationale (ALAVIA), le  CRFT centralise le suivi des comptes rendus de faits techniques. Il facilite leur recherche, leur traitement selon les rôles et la consultation de leur historique.</p>
+
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Fonctionnalités Clés</h3>
+            <ul style="list-style:none; margin-bottom:36px;">
+                <li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Recherche et filtres :</strong> Affinage des CRFT par titre, plateforme, gravité et CRE.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Suivi des traitements :</strong> Consultation des statuts et de l’historique des modifications.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Statistiques :</strong> Indicateurs et graphiques de répartition des CRFT et MRM.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Gestion par rôle :</strong> Création et modification des comptes rendus selon les autorisations.</li>
+            </ul>
+
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Compétences BTS SIO SLAM</h3>
+            <div>
+                
+        <div style="background:var(--bg-card); border:1px solid var(--border-line-bold); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04);">
+            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">B1.1</span>
+            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Gérer le patrimoine informatique</h5>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Recensement des ressources applicatives et maintien.</p>
+        </div>
+    
+        <div style="background:var(--bg-card); border:1px solid var(--border-line-bold); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04);">
+            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">B2.1</span>
+            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Conception et développement</h5>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Modélisation relationnelle de données et composants réactifs Livewire.</p>
+        </div>
+    
+            </div>
+        </div>
+
+        <aside>
+            <div class="sidebar-card">
+                <h4 style="font-family:'Antonio'; font-size:1.4rem; text-transform:uppercase; margin-bottom:20px;">Fiche Technique</h4>
+                <div style="font-size:0.9rem; margin-bottom:16px; border-bottom:1px solid var(--border-line); padding-bottom:12px;">
+                    <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">Cadre</div>
+                    <div style="font-weight:600;">Alternance | Marine Nationale</div>
+                </div>
+                <div style="font-size:0.9rem; margin-bottom:24px; border-bottom:1px solid var(--border-line); padding-bottom:12px;">
+                    <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">Statut</div>
+                    <div style="font-weight:600;">En production intranet (ALAVIA)</div>
+                </div>
+
+                <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; margin-bottom:12px;">Technologies</div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>PHP</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Laravel</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Livewire</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>PostgreSQL</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Tailwind CSS</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>GitHub</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/project-gallery.js"></script>
+</body>
+</html>

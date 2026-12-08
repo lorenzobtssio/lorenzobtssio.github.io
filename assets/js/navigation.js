@@ -22,15 +22,19 @@
                         <a class="contact-menu-link" href="https://github.com/lorenzobtssio" target="_blank" rel="noopener noreferrer">
                             <i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
+                        <!--
                         <span class="contact-menu-link is-unavailable" aria-disabled="true" title="Lien de profil à renseigner">
                             <i class="bi bi-instagram" aria-hidden="true"></i><span>Instagram</span><small>lorenzo_8.3</small>
                         </span>
-                        <span class="contact-menu-link is-unavailable" aria-disabled="true" title="Lien de profil à renseigner">
-                            <i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span><small>Lien à renseigner</small>
-                        </span>
+                        -->
+                        <a class="contact-menu-link" href="https://www.linkedin.com/in/lorenzo-921264361/" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-linkedin" aria-hidden="true"></i><span>LinkedIn</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                        <!--
                         <span class="contact-menu-link is-unavailable" aria-disabled="true" title="Lien de profil à renseigner">
                             <i class="bi bi-tiktok" aria-hidden="true"></i><span>TikTok</span><small>Lien à renseigner</small>
                         </span>
+                        -->
                         <a class="contact-menu-link" href="mailto:contact@lorenzopace.fr">
                             <i class="bi bi-envelope" aria-hidden="true"></i><span>Gmail</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
@@ -77,6 +81,7 @@
     const navLinks = document.querySelector('.nav-links');
     const pageName = location.pathname.split('/').pop() || 'index.html';
     const sectionByPage = {
+        'projet-myceliumhub.html': 'projets-travail',
         'projet-crft.html': 'projets-travail',
         'projet-gsb.html': 'projets-ecole',
         'projet-osaquizz.html': 'projets-ecole',

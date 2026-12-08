@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSAQUIZZ — Lorenzo Pace</title>
+    <title>Quiz Procédures d’Urgence — Lorenzo Pace</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -78,6 +78,68 @@
             background: #e4e4e7;
         }
         .media-banner img { width: 100%; display: block; }
+        .project-overview {
+            display: grid;
+            min-height: 300px;
+            place-items: center;
+            padding: 32px;
+            background: linear-gradient(135deg, #e8eef8, #f3f5f8);
+            color: #263547;
+            text-align: center;
+        }
+        .project-overview strong {
+            display: block;
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            line-height: 0.9;
+        }
+        .project-overview span {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .scope-note {
+            margin: 20px 0 36px;
+            padding: 16px 18px;
+            border-left: 3px solid var(--accent-purple);
+            background: rgba(94,103,230,0.07);
+            color: var(--text-main);
+            font-size: 0.88rem;
+        }
+        .scope-note strong { color: var(--accent-purple); }
+        .section-copy {
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            font-size: 0.98rem;
+        }
+        .feature-list {
+            list-style: none;
+            margin-bottom: 36px;
+        }
+        .feature-list li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+        .feature-list strong { color: var(--text-main); }
+        .future-note {
+            padding: 18px;
+            border: 1px solid var(--border-line-bold);
+            border-radius: 14px;
+            background: #ffffff;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .future-note strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
         .sidebar-card {
             background: var(--bg-card);
             border: 1px solid var(--border-line-bold);
@@ -95,41 +157,52 @@
 <body>
 
     <header class="header-project">
-        <a href="index.html#projets-travail" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
+        <a href="index.html#projets-ecole" class="back-link"><i class="bi bi-arrow-left"></i> Retour au portfolio</a>
         <div>
-            <span class="project-tag">Projet Formation</span>
-            <h1 class="project-hero-title">OSAQUIZZ</h1>
-            <p style="color:var(--text-muted); font-size:1.05rem; max-width:650px;">Application Web Interactive en cours</p>
+            <span class="project-tag">Projet formation • BTS SIO SLAM</span>
+            <h1 class="project-hero-title">Quiz Procédures d’Urgence</h1>
+            <p style="color:var(--text-muted); font-size:1.05rem; max-width:720px;">Application web intranet de consultation et d’administration d’un référentiel de procédures d’urgence organisé par appareil.</p>
         </div>
     </header>
 
     <main class="layout-grid">
         <div>
             <div class="media-banner">
-                <img src="assets/img/portfolio/thumbnails/2.jpg" alt="OSAQUIZZ">
+                <div class="project-overview" role="img" aria-label="Référentiel QRH pour procédures d’urgence">
+                    <div><strong>QRH</strong><span>Référentiel intranet</span></div>
+                </div>
             </div>
 
             <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Contexte & Enjeux</h3>
-            <p style="color:var(--text-muted); margin-bottom:36px; font-size:0.98rem;">Projet axé sur l'interactivité et l'expérience utilisateur. L'application permet aux apprenants de tester leurs connaissances via des séries de questions thématiques chronométrées avec calcul et bilan des résultats.</p>
+            <p class="section-copy">Les procédures d’urgence et d’anomalie sont organisées dans un référentiel hiérarchique inspiré de l’index QRH : appareil, type d’index, sous-type, puis procédure. L’application permet aux pilotes de consulter ces données sur l’intranet et aux administrateurs de les maintenir en garantissant leur cohérence.</p>
+            <div class="scope-note"><strong>Périmètre et sécurité</strong>Il s’agit d’un outil numérique de consultation et de révision. Il ne remplace ni les documents officiels ni les procédures opérationnelles de l’organisation.</div>
 
-            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Fonctionnalités Clés</h3>
-            <ul style="list-style:none; margin-bottom:36px;">
-                <li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Moteur de quiz dynamique :</strong> Gestion de questionnaires interactifs avec timer et transitions fluides.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Calcul des scores en direct :</strong> Analyse des réponses correctes et restitution détaillée.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Interface modulaire :</strong> Composants réutilisables et architecture frontend évolutive.</li>
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Fonctionnalités présentes</h3>
+            <ul class="feature-list">
+                <li><strong>Consultation du référentiel :</strong> appareils, procédures, types et sous-types d’index.</li>
+                <li><strong>Recherche et filtrage :</strong> navigation par appareil et recherche tolérante aux accents.</li>
+                <li><strong>Administration :</strong> gestion des appareils, procédures, index et comptes utilisateurs.</li>
+                <li><strong>Cohérence des données :</strong> vérification qu’un sous-type et sa procédure sont associés au même appareil.</li>
+                <li><strong>Sécurité des accès :</strong> rôles Pilote et Administrateur contrôlés côté serveur, sessions protégées et mots de passe hachés avec Argon2id.</li>
+                <li><strong>Exploitation :</strong> API REST versionnée, documentation OpenAPI, contrôle de santé et migrations PostgreSQL.</li>
             </ul>
 
-            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Compétences BTS SIO SLAM</h3>
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Évolution prévue</h3>
+            <div class="future-note"><strong>Module de quiz non encore disponible</strong>Le schéma de données prévoit les questions, choix et tentatives, mais les routes API et les écrans de création et de passage des quiz ne sont pas implémentés. Le calcul du score et les statistiques de révision restent des évolutions possibles.</div>
+
+            <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Compétences mobilisées</h3>
             <div>
                 
         <div style="background:var(--bg-card); border:1px solid var(--border-line-bold); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04);">
-            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">B2.1</span>
-            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Conception et développement</h5>
-            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Gestion fine de l'état applicatif et des événements utilisateurs.</p>
+            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">SLAM</span>
+            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Concevoir et développer une solution applicative</h5>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Architecture client-serveur, API typée, interface React et règles métier.</p>
         </div>
     
         <div style="background:var(--bg-card); border:1px solid var(--border-line-bold); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04);">
-            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">B2.3</span>
-            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Déployer un service</h5>
-            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Tests d'intégration et préparation au déploiement.</p>
+            <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">QUALITÉ</span>
+            <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Assurer la qualité et la sécurité</h5>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Contrôle des rôles, validation des données, tests automatisés et CI.</p>
         </div>
     
             </div>
@@ -140,16 +213,16 @@
                 <h4 style="font-family:'Antonio'; font-size:1.4rem; text-transform:uppercase; margin-bottom:20px;">Fiche Technique</h4>
                 <div style="font-size:0.9rem; margin-bottom:16px; border-bottom:1px solid var(--border-line); padding-bottom:12px;">
                     <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">Cadre</div>
-                    <div style="font-weight:600;">Projet Formation</div>
+                    <div style="font-weight:600;">Projet de formation • Intranet</div>
                 </div>
                 <div style="font-size:0.9rem; margin-bottom:24px; border-bottom:1px solid var(--border-line); padding-bottom:12px;">
                     <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">Statut</div>
-                    <div style="font-weight:600;">Application Web Interactive en cours</div>
+                    <div style="font-weight:600;">Référentiel QRH en développement</div>
                 </div>
 
                 <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; margin-bottom:12px;">Technologies</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                    <span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>React</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Node.js</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Tailwind CSS</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>REST API</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Git</span>
+                    <span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>React 19</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>TypeScript</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Vite 8</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>TanStack Query</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Tailwind CSS 4</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Node.js 24</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Express 5</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>PostgreSQL 17</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Drizzle ORM</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Zod 4</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>OpenAPI 3.1</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Vitest</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>node:test</span>
                 </div>
             </div>
         </aside>

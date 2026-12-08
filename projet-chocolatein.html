@@ -78,6 +78,34 @@
             background: #e4e4e7;
         }
         .media-banner img { width: 100%; display: block; }
+        .media-placeholder {
+            display: flex;
+            min-height: 340px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            color: #633d32;
+            text-align: center;
+        }
+        .media-placeholder-letters {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(5rem, 14vw, 9rem);
+            font-weight: 700;
+            line-height: 0.8;
+        }
+        .media-placeholder-label {
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .media-placeholder-chocolatein {
+            background: linear-gradient(135deg, #f0e2d9, #f7f1ed);
+        }
         .sidebar-card {
             background: var(--bg-card);
             border: 1px solid var(--border-line-bold);
@@ -106,7 +134,10 @@
     <main class="layout-grid">
         <div>
             <div class="media-banner">
-                <img src="assets/img/portfolio/thumbnails/5.jpg" alt="Chocolate'in">
+                <div class="media-placeholder media-placeholder-chocolatein" role="img" aria-label="Chocolate'in, visuel temporaire">
+                    <span class="media-placeholder-letters" aria-hidden="true">CH</span>
+                    <span class="media-placeholder-label" aria-hidden="true">Visuel temporaire</span>
+                </div>
             </div>
 
             <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Contexte & Enjeux</h3>

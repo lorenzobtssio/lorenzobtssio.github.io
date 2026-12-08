@@ -78,6 +78,34 @@
             background: #e4e4e7;
         }
         .media-banner img { width: 100%; display: block; }
+        .media-placeholder {
+            display: flex;
+            min-height: 340px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            color: #263547;
+            text-align: center;
+        }
+        .media-placeholder-letters {
+            font-family: 'Antonio', sans-serif;
+            font-size: clamp(5rem, 14vw, 9rem);
+            font-weight: 700;
+            line-height: 0.8;
+        }
+        .media-placeholder-label {
+            padding: 6px 12px;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .media-placeholder-nolark {
+            background: linear-gradient(135deg, #e4e9ef, #f3f5f8);
+        }
         .sidebar-card {
             background: var(--bg-card);
             border: 1px solid var(--border-line-bold);
@@ -106,15 +134,18 @@
     <main class="layout-grid">
         <div>
             <div class="media-banner">
-                <img src="assets/img/portfolio/thumbnails/4.jpg" alt="Nolark">
+                <div class="media-placeholder media-placeholder-nolark" role="img" aria-label="Nolark, visuel temporaire">
+                    <span class="media-placeholder-letters" aria-hidden="true">NO</span>
+                    <span class="media-placeholder-label" aria-hidden="true">Visuel temporaire</span>
+                </div>
             </div>
 
             <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Contexte & Enjeux</h3>
-            <p style="color:var(--text-muted); margin-bottom:36px; font-size:0.98rem;">Projet de première année axé sur l'intégration web rigoureuse, la conformité aux standards W3C, l'accessibilité numérique et la sensibilisation à la sécurité routière.</p>
+            <p style="color:var(--text-muted); margin-bottom:36px; font-size:0.98rem;">Projet de première année axé sur l'intégration web, l'accessibilité numérique</p>
 
             <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Fonctionnalités Clés</h3>
             <ul style="list-style:none; margin-bottom:36px;">
-                <li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Catalogue catégorisé :</strong> Présentation des gammes Route, Cross, Piste et Enfants.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Formulaire interactif sécurisé :</strong> Contrôles de validité des champs par expressions régulières (RegEx).</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Design multi-supports :</strong> Adaptabilité complète de l'ergonomie sur mobile et tablette.</li>
+                <li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Catalogue catégorisé :</strong> Présentation des gammes Route, Cross, Piste et Enfants.</li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Formulaire interactif sécurisé :</strong> Contrôles de validité des champs </li><li style='margin-bottom:12px; color:var(--text-muted);'><strong style='color:var(--text-main);'>Design multi-supports :</strong> Adaptabilité complète de l'ergonomie sur mobile et tablette.</li>
             </ul>
 
             <h3 style="font-family:'Antonio'; font-size:2rem; text-transform:uppercase; margin-bottom:14px;">Compétences BTS SIO SLAM</h3>
@@ -123,7 +154,7 @@
         <div style="background:var(--bg-card); border:1px solid var(--border-line-bold); border-radius:14px; padding:20px; margin-bottom:14px; box-shadow:0 8px 24px rgba(0,0,0,0.04);">
             <span style="background:var(--accent-purple); color:#ffffff; font-size:0.75rem; font-weight:700; padding:2px 10px; border-radius:4px; font-family:'Antonio';">B1.3</span>
             <h5 style="margin-top:10px; font-size:1.05rem; font-weight:600;">Développer la présence en ligne</h5>
-            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Intégration sémantique HTML5/CSS3 et validation W3C.</p>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Intégration sémantique HTML/CSS.</p>
         </div>
     
             </div>
@@ -143,7 +174,7 @@
 
                 <div style="color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; margin-bottom:12px;">Technologies</div>
                 <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                    <span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>HTML5</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>CSS3</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>JavaScript</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Responsive Design</span>
+                    <span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>HTML</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>CSS</span><span style='background:var(--bg-card-sub); border:1px solid var(--border-line); padding:6px 14px; border-radius:99px; font-size:0.8rem; font-weight:500; color:#3f3f46;'>Responsive Design</span>
                 </div>
             </div>
         </aside>
