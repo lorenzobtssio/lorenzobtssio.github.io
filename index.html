@@ -492,6 +492,109 @@
             color: #3f3f46;
         }
 
+        /* VEILLE TECHNOLOGIQUE */
+        .watch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .watch-card {
+            padding: 26px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-line-bold);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .watch-card-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .watch-card-icon {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            flex: 0 0 44px;
+            place-items: center;
+            color: var(--accent-purple);
+            background: rgba(94, 103, 230, 0.1);
+            border-radius: 13px;
+            font-size: 1.2rem;
+        }
+
+        .watch-card h3 {
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .watch-card p {
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .watch-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+
+        .watch-sources a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent-purple);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .watch-sources a:hover {
+            text-decoration: underline;
+        }
+
+        .watch-routine {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: start;
+            gap: 18px;
+            margin-top: 24px;
+            padding: 24px 26px;
+            background: #18181b;
+            color: #ffffff;
+            border-radius: 20px;
+        }
+
+        .watch-routine-icon {
+            color: var(--accent-lime);
+            font-size: 1.4rem;
+        }
+
+        .watch-routine h3 {
+            margin-bottom: 5px;
+            font-family: 'Antonio', sans-serif;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+        }
+
+        .watch-routine p {
+            color: #d4d4d8;
+            font-size: 0.9rem;
+        }
+
+        .watch-process {
+            margin-top: 12px;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
         .btn-project-link {
             display: inline-flex;
             align-items: center;
@@ -643,6 +746,9 @@
                 padding: 28px;
             }
             .about-values {
+                grid-template-columns: 1fr;
+            }
+            .watch-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -971,6 +1077,66 @@
                 <a href="projet-chocolatein.html" class="btn-project-link">
                     En savoir plus sur le projet <i class="bi bi-arrow-right"></i>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGNE DE TRANSITION -->
+    <div class="section-separator"></div>
+
+    <!-- VEILLE TECHNOLOGIQUE -->
+    <section class="section-container" id="veille">
+        <div class="section-header">
+            <div class="section-label">Apprendre, vérifier, faire évoluer</div>
+            <h2 class="section-title">Veille technologique</h2>
+        </div>
+
+        <div class="watch-grid">
+            <article class="watch-card">
+                <div class="watch-card-heading">
+                    <span class="watch-card-icon" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+                    <h3>Technologies & frameworks</h3>
+                </div>
+                <p>Je suis les nouveautés de l’écosystème web et les évolutions de PHP, Laravel et React pour repérer les fonctionnalités utiles à mes projets.</p>
+                <div class="watch-sources" aria-label="Sources de veille">
+                    <a href="https://www.php.net/releases/" target="_blank" rel="noopener noreferrer">Versions PHP <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                    <a href="https://laravel.com/docs/releases" target="_blank" rel="noopener noreferrer">Versions Laravel <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                    <a href="https://react.dev/blog" target="_blank" rel="noopener noreferrer">Blog React <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+
+            <article class="watch-card">
+                <div class="watch-card-heading">
+                    <span class="watch-card-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                    <h3>Cybersécurité</h3>
+                </div>
+                <p>Je reste attentif aux vulnérabilités, aux bonnes pratiques de développement sécurisé et aux recommandations applicables aux applications web.</p>
+                <div class="watch-sources" aria-label="Sources de veille">
+                    <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener noreferrer">CERT-FR <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top 10 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+
+            <article class="watch-card">
+                <div class="watch-card-heading">
+                    <span class="watch-card-icon" aria-hidden="true"><i class="bi bi-person-lock"></i></span>
+                    <h3>Réglementation & données</h3>
+                </div>
+                <p>Je suis les informations sur la protection des données et le RGPD pour concevoir des applications plus respectueuses des utilisateurs.</p>
+                <div class="watch-sources" aria-label="Sources de veille">
+                    <a href="https://www.cnil.fr/fr/actualites" target="_blank" rel="noopener noreferrer">Actualités de la CNIL <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                    <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener noreferrer">Texte du RGPD <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="watch-routine">
+            <span class="watch-routine-icon" aria-hidden="true"><i class="bi bi-arrow-repeat"></i></span>
+            <div>
+                <h3>Une démarche intégrée à mon quotidien</h3>
+                <p>Au quotidien, je consulte ces sources, je sélectionne les informations pertinentes pour mon environnement de développement et j’en évalue l’intérêt avant de les appliquer ou de les tester dans mes projets.</p>
+                <div class="watch-process">CONSULTER <span aria-hidden="true">→</span> TRIER <span aria-hidden="true">→</span> TESTER <span aria-hidden="true">→</span> APPLIQUER</div>
             </div>
         </div>
     </section>

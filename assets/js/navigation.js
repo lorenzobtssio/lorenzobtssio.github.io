@@ -15,6 +15,7 @@
                     <li><a href="index.html#competences" data-nav-section="competences">Compétences</a></li>
                     <li><a href="index.html#projets-travail" data-nav-section="projets-travail">Projets Travail</a></li>
                     <li><a href="index.html#projets-ecole" data-nav-section="projets-ecole">Projets École</a></li>
+                    <li><a href="index.html#veille" data-nav-section="veille">Veille</a></li>
                     <li><a href="index.html#synthese" data-nav-section="synthese">Épreuve E5</a></li>
                 </ul>
                 <div class="contact-menu-wrap">
@@ -181,7 +182,7 @@
             return;
         }
 
-        const visibleAnchor = ['apropos', 'competences', 'projets-travail', 'projets-ecole', 'synthese']
+        const visibleAnchor = ['apropos', 'competences', 'projets-travail', 'projets-ecole', 'veille', 'synthese']
             .map(id => document.getElementById(id))
             .filter(section => section && section.getBoundingClientRect().top <= window.innerHeight * 0.4)
             .at(-1);
