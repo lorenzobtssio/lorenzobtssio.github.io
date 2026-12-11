@@ -39,7 +39,7 @@
                             <i class="bi bi-tiktok" aria-hidden="true"></i><span>TikTok</span><small>Lien à renseigner</small>
                         </span>
                         -->
-                        <a class="contact-menu-link" href="mailto:contact@lorenzopace.fr">
+                        <a class="contact-menu-link" href="mailto:lorenzobtssio@gmail.com" target="_blank" rel="noopener noreferrer">
                             <i class="bi bi-envelope" aria-hidden="true"></i><span>Gmail</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i>
                         </a>
                     </div>
